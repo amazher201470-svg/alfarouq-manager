@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Al-Farouq Manager</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Tahoma, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 25px;
+        }
+
+        .header {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            text-align: center;
+            color: #176b87;
+            margin: 0 0 10px;
+        }
+
+        .header p {
+            text-align: center;
+            color: #777;
+            margin: 0;
+        }
+
+        .form-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .form-card h2 {
+            color: #176b87;
+            margin-top: 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .input-group input {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #176b87;
+        }
+
+        .main-button {
+            margin-top: 20px;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 10px;
+            background: #176b87;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .main-button:hover {
+            opacity: 0.9;
+        }
+
+        .children-title {
+            color: #176b87;
+            margin-bottom: 15px;
+        }
+
+        .child-card {
+            background: white;
+            padding: 20px;
+            border-radius: 18px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            margin-bottom: 15px;
+        }
+
+        .child-card h3 {
+            color: #176b87;
+            cursor: pointer;
+            margin-top: 0;
+        }
+
+        .child-info {
+            color: #555;
+            margin: 7px 0;
+        }
+
+        .child-actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .open-button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            background: #176b87;
+            color: white;
+            cursor: pointer;
+        }
+
+        .delete-button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            background: #d9534f;
+            color: white;
+            cursor: pointer;
+        }
+
+        .profile-page {
+            min-height: 100vh;
+            background: #f5f7fa;
+            padding: 30px;
+            direction: rtl;
+        }
+
+        .profile-card {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .profile-title {
+            text-align: center;
+            color: #176b87;
+            margin-top: 0;
+        }
+
+        .profile-info {
+            margin-top: 25px;
+            line-height: 2;
+        }
+
+        .section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        .section h3 {
+            color: #176b87;
+        }
+
+        .add-evaluation-button {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 10px;
+            background: #176b87;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+
+        .evaluation-card {
+            background: #f7f9fa;
+            padding: 18px;
+            margin: 12px 0;
+            border-radius: 12px;
+            border-right: 5px solid #176b87;
+        }
+
+        .evaluation-card h4 {
+            color: #176b87;
+            margin-top: 0;
+            font-size: 18px;
+        }
+
+        .evaluation-card p {
+            margin: 8px 0;
+            line-height: 1.7;
+        }
+
+        .back-button {
+            display: block;
+            margin: 30px auto 0;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            background: #176b87;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #777;
+            padding: 25px;
+        }
+
+        @media (max-width: 700px) {
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            .profile-page {
+                padding: 15px;
+            }
+
+            .profile-card {
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<script>
+
+
+/* =========================================================
+   تحميل الأطفال
+========================================================= */
+
+function getChildren() {
+
+    return JSON.parse(
+        localStorage.getItem("children") || "[]"
+    );
+
+}
+
+
+/* =========================================================
+   حفظ الأطفال
+========================================================= */
+
+function saveChildren(children) {
+
+    localStorage.setItem(
+        "children",
+        JSON.stringify(children)
+    );
+
+}
+
+
+/* =========================================================
+   إضافة طفل جديد
+========================================================= */
+
+function addChild() {
+
+    const name =
+        document.getElementById("childName").value.trim();
+
+    const birth =
+        document.getElementById("birthDate").value;
+
+    const parent =
+        document.getElementById("parentName").value.trim();
+
+    const phone =
+        document.getElementById("phone").value.trim();
+
+
+    if (!name) {
+
+        alert("من فضلك اكتب اسم الطفل");
+
+        return;
+    }
+
+
+    if (!birth) {
+
+        alert("من فضلك اختر تاريخ الميلاد");
+
+        return;
+    }
+
+
+    const children = getChildren();
+
+
+    const newChild = {
+
+        id: Date.now(),
+
+        name: name,
+
+        birth: birth,
+
+        parent: parent,
+
+        phone: phone
+
+    };
+
+
+    children.push(newChild);
+
+
+    saveChildren(children);
+
+
+    alert("✅ تم إضافة الطفل بنجاح");
+
+
+    document.getElementById("childName").value = "";
+
+    document.getElementById("birthDate").value = "";
+
+    document.getElementById("parentName").value = "";
+
+    document.getElementById("phone").value = "";
+
+
+    displayChildren();
+
+}
+
+
+/* =========================================================
+   حذف طفل
+========================================================= */
+
+function deleteChild(id) {
+
+    const confirmDelete =
+        confirm("هل أنت متأكد من حذف هذا الطفل؟");
+
+
+    if (!confirmDelete) {
+
+        return;
+    }
+
+
+    let children = getChildren();
+
+
+    children =
+        children.filter(child => child.id !== id);
+
+
+    saveChildren(children);
+
+
+    /*
+       حذف التقييمات المرتبطة بالطفل أيضًا
+    */
+
+    let evaluations =
+        getEvaluations();
+
+
+    evaluations =
+        evaluations.filter(
+            evaluation => evaluation.childId !== id
+        );
+
+
+    saveEvaluations(evaluations);
+
+
+    displayChildren();
+
+
+    alert("تم حذف الطفل");
+
+
+}
+
+
+/* =========================================================
+   عرض الأطفال
+========================================================= */
+
+function displayChildren() {
+
+    const list =
+        document.getElementById("childrenList");
+
+
+    if (!list) {
+
+        return;
+    }
+
+
+    const children = getChildren();
+
+
+    if (children.length === 0) {
+
+        list.innerHTML = `
+            <div class="empty-message">
+                👶 لا يوجد أطفال مسجلون حتى الآن
+            </div>
+        `;
+
+        return;
+    }
+
+
+    list.innerHTML = children.map(child => `
+
+        <div class="child-card">
+
+            <h3 onclick="openChild(${child.id})">
+
+                👶 ${escapeHTML(child.name)}
+
+            </h3>
+
+
+            <p class="child-info">
+
+                📅 تاريخ الميلاد:
+                ${escapeHTML(child.birth || "غير مسجل")}
+
+            </p>
+
+
+            <p class="child-info">
+
+                👨‍👩‍👦 ولي الأمر:
+                ${escapeHTML(child.parent || "غير مسجل")}
+
+            </p>
+
+
+            <p class="child-info">
+
+                📞 الهاتف:
+                ${escapeHTML(child.phone || "غير مسجل")}
+
+            </p>
+
+
+            <div class="child-actions">
+
+                <button
+                    class="open-button"
+                    onclick="openChild(${child.id})"
+                >
+                    👤 فتح ملف الطفل
+                </button>
+
+
+                <button
+                    class="delete-button"
+                    onclick="deleteChild(${child.id})"
+                >
+                    🗑️ حذف
+                </button>
+
+            </div>
+
+        </div>
+
+    `).join("");
+
+}
+
+
+/* =========================================================
+   الحصول على التقييمات
+========================================================= */
+
+function getEvaluations() {
+
+    return JSON.parse(
+        localStorage.getItem("evaluations") || "[]"
+    );
+
+}
+
+
+/* =========================================================
+   حفظ التقييمات
+========================================================= */
+
+function saveEvaluations(evaluations) {
+
+    localStorage.setItem(
+        "evaluations",
+        JSON.stringify(evaluations)
+    );
+
+}
+
+
+/* =========================================================
+   إضافة تقييم
+========================================================= */
+
+function addEvaluation(childId) {
+
+
+    const evaluationName =
+        prompt("اكتب اسم التقييم:");
+
+
+    if (!evaluationName) {
+
+        return;
+    }
+
+
+    const evaluationDate =
+        prompt("اكتب تاريخ التقييم:");
+
+
+    if (!evaluationDate) {
+
+        return;
+    }
+
+
+    const result =
+        prompt("اكتب نتيجة التقييم:");
+
+
+    if (!result) {
+
+        return;
+    }
+
+
+    const notes =
+        prompt("اكتب ملاحظات التقييم:");
+
+
+
+    const evaluations =
+        getEvaluations();
+
+
+    const newEvaluation = {
+
+        id: Date.now(),
+
+        childId: childId,
+
+        name: evaluationName,
+
+        date: evaluationDate,
+
+        result: result,
+
+        notes: notes || ""
+
+    };
+
+
+    evaluations.push(newEvaluation);
+
+
+    saveEvaluations(evaluations);
+
+
+    alert("✅ تم حفظ التقييم بنجاح");
+
+
+    openChild(childId);
+
+}
+
+
+/* =========================================================
+   عرض تقييمات الطفل
+========================================================= */
+
+function displayEvaluations(childId) {
+
+
+    const list =
+        document.getElementById("evaluationsList");
+
+
+    if (!list) {
+
+        return;
+    }
+
+
+    const evaluations =
+        getEvaluations();
+
+
+    const childEvaluations =
+        evaluations.filter(
+            evaluation =>
+                Number(evaluation.childId) === Number(childId)
+        );
+
+
+    if (childEvaluations.length === 0) {
+
+
+        list.innerHTML = `
+
+            <p class="empty-message">
+
+                لا توجد تقييمات مسجلة حتى الآن.
+
+            </p>
+
+        `;
+
+
+        return;
+    }
+
+
+    list.innerHTML = childEvaluations.map(
+        evaluation => `
+
+        <div class="evaluation-card">
+
+
+            <h4>
+
+                📝 ${escapeHTML(evaluation.name)}
+
+            </h4>
+
+
+            <p>
+
+                📅
+
+                <strong>
+                    تاريخ التقييم:
+                </strong>
+
+                ${escapeHTML(evaluation.date)}
+
+            </p>
+
+
+            <p>
+
+                📊
+
+                <strong>
+                    النتيجة:
+                </strong>
+
+                ${escapeHTML(evaluation.result)}
+
+            </p>
+
+
+            <p>
+
+                🗒️
+
+                <strong>
+                    الملاحظات:
+                </strong>
+
+                ${
+                    escapeHTML(
+                        evaluation.notes || "لا توجد ملاحظات"
+                    )
+                }
+
+            </p>
+
+
+        </div>
+
+    `).join("");
+
+}
+
+
+/* =========================================================
+   فتح ملف الطفل
+========================================================= */
+
+function openChild(id) {
+
+
+    const children =
+        getChildren();
+
+
+    const child =
+        children.find(
+            c => Number(c.id) === Number(id)
+        );
+
+
+    if (!child) {
+
+        alert("لم يتم العثور على بيانات الطفل");
+
+        return;
+    }
+
+
+    document.body.innerHTML = `
+
+        <div class="profile-page">
+
+
+            <div class="profile-card">
+
+
+                <h1 class="profile-title">
+
+                    👶 ملف الطفل
+
+                </h1>
+
+
+                <hr>
+
+
+                <div class="profile-info">
+
+
+                    <h2 style="color:#176b87;">
+
+                        👤 ${escapeHTML(child.name)}
+
+                    </h2>
+
+
+                    <p>
+
+                        📅
+
+                        <strong>
+                            تاريخ الميلاد:
+                        </strong>
+
+                        ${escapeHTML(
+                            child.birth || "غير مسجل"
+                        )}
+
+                    </p>
+
+
+                    <p>
+
+                        👨‍👩‍👦
+
+                        <strong>
+                            ولي الأمر:
+                        </strong>
+
+                        ${escapeHTML(
+                            child.parent || "غير مسجل"
+                        )}
+
+                    </p>
+
+
+                    <p>
+
+                        📞
+
+                        <strong>
+                            رقم الهاتف:
+                        </strong>
+
+                        ${escapeHTML(
+                            child.phone || "غير مسجل"
+                        )}
+
+                    </p>
+
+
+                </div>
+
+
+
+                <!-- =========================
+                     التقييمات
+                ========================== -->
+
+                <div class="section">
+
+
+                    <h3>
+
+                        🧠 التقييمات
+
+                    </h3>
+
+
+                    <div style="text-align:center;">
+
+                        <button
+                            class="add-evaluation-button"
+                            onclick="addEvaluation(${child.id})"
+                        >
+
+                            ➕ إضافة تقييم
+
+                        </button>
+
+                    </div>
+
+
+                    <div id="evaluationsList">
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =========================
+                     ملاحظات الحالة
+                ========================== -->
+
+                <div class="section">
+
+
+                    <h3>
+
+                        📝 ملاحظات الحالة
+
+                    </h3>
+
+
+                    <p class="empty-message">
+
+                        لا توجد ملاحظات مسجلة حتى الآن.
+
+                    </p>
+
+
+                </div>
+
+
+
+                <!-- =========================
+                     العودة
+                ========================== -->
+
+                <button
+                    class="back-button"
+                    onclick="location.reload()"
+                >
+
+                    ↩️ العودة إلى قائمة الأطفال
+
+                </button>
+
+
+            </div>
+
+        </div>
+
+    `;
+
+
+    /*
+       بعد إنشاء الصفحة نعرض تقييمات الطفل
+    */
+
+    displayEvaluations(child.id);
+
+}
+
+
+/* =========================================================
+   حماية عرض النصوص
+========================================================= */
+
+function escapeHTML(value) {
+
+    if (value === null || value === undefined) {
+
+        return "";
+
+    }
+
+
+    return String(value)
+
+        .replace(/&/g, "&amp;")
+
+        .replace(/</g, "&lt;")
+
+        .replace(/>/g, "&gt;")
+
+        .replace(/"/g, "&quot;")
+
+        .replace(/'/g, "&#039;");
+
+}
+
+
+/* =========================================================
+   الصفحة الرئيسية
+========================================================= */
+
+function showHomePage() {
+
+
+    document.body.innerHTML = `
+
+        <div class="container">
+
+
+            <div class="header">
+
+                <h1>
+
+                    👶 Al-Farouq Manager
+
+                </h1>
+
+
+                <p>
+
+                    إدارة ملفات الأطفال والتقييمات
+
+                </p>
+
+            </div>
+
+
+
+            <!-- =========================
+                 إضافة طفل
+            ========================== -->
+
+            <div class="form-card">
+
+
+                <h2>
+
+                    👶 إضافة طفل جديد
+
+                </h2>
+
+
+                <div class="form-grid">
+
+
+                    <div class="input-group">
+
+
+                        <label>
+                            اسم الطفل
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="childName"
+                            placeholder="اكتب اسم الطفل"
+                        >
+
+
+                    </div>
+
+
+
+                    <div class="input-group">
+
+
+                        <label>
+                            تاريخ الميلاد
+                        </label>
+
+
+                        <input
+                            type="date"
+                            id="birthDate"
+                        >
+
+
+                    </div>
+
+
+
+                    <div class="input-group">
+
+
+                        <label>
+                            اسم ولي الأمر
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="parentName"
+                            placeholder="اكتب اسم ولي الأمر"
+                        >
+
+
+                    </div>
+
+
+
+                    <div class="input-group">
+
+
+                        <label>
+                            رقم الهاتف
+                        </label>
+
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            placeholder="اكتب رقم الهاتف"
+                        >
+
+
+                    </div>
+
+
+                </div>
+
+
+                <button
+                    class="main-button"
+                    onclick="addChild()"
+                >
+
+                    ➕ إضافة الطفل
+
+                </button>
+
+
+            </div>
+
+
+
+            <!-- =========================
+                 قائمة الأطفال
+            ========================== -->
+
+            <h2 class="children-title">
+
+                👶 الأطفال المسجلون
+
+            </h2>
+
+
+            <div id="childrenList">
+
+            </div>
+
+
+        </div>
+
+    `;
+
+
+    displayChildren();
+
+}
+
+
+/* =========================================================
+   تشغيل البرنامج
+========================================================= */
+
+showHomePage();
+
+
+</script>
+
+
+</body>
+
+</html>
